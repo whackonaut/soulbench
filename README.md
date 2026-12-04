@@ -1,62 +1,21 @@
-# Blockbench
+<p align="center"><img src="assets/soulbench_wordmark.png" alt="Soulbench" width="520"></p>
 
-Blockbench is a free and open source model editor for low-poly models with pixel art textures.
-Models can be exported into standardized formats, to be shared, rendered, 3D-printed, or used in game engines. There are also multiple dedicated formats for Minecraft Java and Bedrock Edition with format-specific features. 
+Soulbench is a low-poly modeling, texturing, rigging and animation app made as the companion to SoulSphere. Models made in Soulbench go straight into SoulSphere games.
 
-Blockbench features a modern and beginner friendly interface, but also offers lots of customization and advanced features for experienced 3D artists. Plugins can extend the functionality of the program even further.
+Soulbench is a fork of [Blockbench](https://github.com/JannisX11/blockbench) by Jannis Petersen and its contributors.
 
-Website and download: [blockbench.net](https://www.blockbench.net)
+## Download
 
+Get the latest version for Windows, Mac or Linux from the [Releases page](https://github.com/whackonaut/soulbench/releases).
 
-![Interface](https://web.blockbench.net/content/front_page_app.png)
-
-
-
-## Contribution
-
-[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.0-4baaaa.svg)](CODE_OF_CONDUCT.MD)
-
-Check out the [Contribution Guidelines](CONTRIBUTING.md).
-
-
-
-## Launching Blockbench
-
-To launch Blockbench from source, you can clone the repository, navigate to the correct branch and launch the program in development mode using the instructions below.
-If you just want to use the latest version, please download the app from the website.
-
-### Setup Repository
-* Install [NodeJS](https://nodejs.org/en/).
-* Then install all dependencies via
-`npm install`
-
-
-### Run in Electron
-Use this command or press Ctrl + Shift + B to launch Blockbench in Electron:
-
-`npm run dev`
-
-To enable debugging in VS Code, switch to the **Run & Debug** tab, select the **"Debug Renderer"** configuration, and press the green arrow button to launch.
-Now you can set breakpoints and debug inside VSCode.
-
-
-### Run the web app
-Use this command to launch the web app locally:
-
-`npm run serve`
-
-Now you can open the web app in your browser under http://localhost:3000
-
-
-## Plugins
-
-Blockbench supports Javascript-based plugins. Learn more about creating plugins on [https://www.blockbench.net/wiki/docs/plugin](https://www.blockbench.net/wiki/docs/plugin).
-
-
+- **Windows:** `Soulbench_x64_<version>.exe` installs it. `Soulbench_portable_<version>.exe` runs without installing.
+- **Mac:** `Soulbench_arm64_<version>.dmg` for Apple Silicon, `Soulbench_x64_<version>.dmg` for Intel. The app is unsigned, so the first time, right-click it and choose Open.
+- **Linux:** `Soulbench_<version>.AppImage` runs directly. A `.deb` is also provided.
 
 ## License
 
-* The Blockbench source-code is licensed under the GPL license version 3. See `LICENSE.MD`.
-* Modifications to the source code can be made under the terms of that license.
-* Blockbench plugins (external scripts) and themes (theme files to customize the design) that interact with the Blockbench API are an exception. Plugins and themes can be created and/or published as open source, proprietary or paid software.
-* All assets created with Blockbench (models, textures, animations, screenshots etc.) are your own!
+Soulbench's source code is licensed under the GPL license version 3, the same as Blockbench. See `LICENSE.MD`.
+
+Everything you make with Soulbench (models, textures, animations, screenshots) is your own.
+
+Blockbench plugins and themes keep working in Soulbench.

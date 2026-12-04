@@ -237,20 +237,8 @@ onVueSetup(async function() {
 
 			slideshow: [
 				{
-					source: "./assets/splash_art/1.webp",
-					description: "Splash Art 1st Place by [Wanwin](https://contests.blockbench.net/artists/402502582360080384) & [Flok](https://contests.blockbench.net/artists/445419542664183808)",
-				},
-				{
-					source: "./assets/splash_art/2.webp",
-					description: "Splash Art 2nd Place by [AnzSama](https://contests.blockbench.net/artists/726636243785613372) & [m0NESY](https://contests.blockbench.net/artists/768854550744137800)",
-				},
-				{
-					source: "./assets/splash_art/3.webp",
-					description: "Splash Art 3rd Place by [Coco](https://contests.blockbench.net/artists/1008248909631598662) & [土豆废弃物](https://contests.blockbench.net/artists/1502148250281578516)",
-				},
-				{
-					source: "./assets/splash_art/4.webp",
-					description: "Splash Art 4th Place by [Conczin](https://contests.blockbench.net/artists/200587604582727682)",
+					source: "./assets/splash_art/soulbench.webp",
+					description: "",
 				}
 			],
 			show_splash_screen: (Blockbench.hasFlag('after_update') || settings.always_show_splash_art.value),
@@ -464,7 +452,7 @@ onVueSetup(async function() {
 						</div>
 						<div class="splash_art_slideshow_image slideshow_previous" v-if="typeof slideshow_last == 'number'" :style="{backgroundImage: getBackground(slideshow[slideshow_last].source)}">
 						</div>
-						<ul class="splash_art_slideshow_points">
+						<ul class="splash_art_slideshow_points" v-if="slideshow.length > 1">
 							<li v-for="(image, index) in slideshow" :key="index" :class="{selected: index == slideshow_selected}" @click="setSlide(index)"></li>
 						</ul>
 						<i class="material-icons start_screen_close_button" @click="show_splash_screen = false">clear</i>
@@ -637,50 +625,6 @@ var news_call = $.ajax({
 documentReady.then(() => {
 
 	//Bluesky
-	let bsky_ad;
-	Blockbench.onUpdateTo('4.12.2', () => {
-		//Bluesky
-		if (!settings.classroom_mode.value) {
-			bsky_ad = true;
-			addStartScreenSection('bluesky_link', {
-				color: 'rgb(32, 139, 254);',
-				text_color: '#ffffff',
-				graphic: {type: 'icon', icon: 'fab.fa-bluesky'},
-				text: [
-					{type: 'h3', text: 'Blockbench on Bluesky'},
-					{text: 'Follow Blockbench on Bluesky for the latest news & cool models from the community! [@blockbench.net](https://bsky.app/profile/blockbench.net)'}
-				],
-				last: true
-			})
-		}
-	})
-	if (!settings.classroom_mode.value && !bsky_ad && Blockbench.startup_count < 20 && Blockbench.startup_count % 5 === 4) {
-		bsky_ad = true;
-		addStartScreenSection('bluesky_link', {
-			color: 'rgb(32, 139, 254);',
-			text_color: '#ffffff',
-			graphic: {type: 'icon', icon: 'fab.fa-bluesky'},
-			text: [
-				{type: 'h3', text: 'Blockbench on Bluesky'},
-				{text: 'Follow Blockbench on Bluesky for the latest news & cool models from the community! [@blockbench.net](https://bsky.app/profile/blockbench.net)'}
-			],
-			last: true
-		})
-	}
-	//Discord
-	if (!settings.classroom_mode.value && Blockbench.startup_count < 6 && !bsky_ad) {
-		addStartScreenSection('discord_link', {
-			color: '#5865F2',
-			text_color: '#ffffff',
-			graphic: {type: 'icon', icon: 'fab.fa-discord'},
-			text: [
-				{type: 'h2', text: 'Discord Server'},
-				{text: 'You need help with modeling or you want to chat about Blockbench? Join the official [Blockbench Discord](https://discord.gg/WVHg5kH)!'}
-			],
-			last: true
-		})
-	}
-
 	// Quick Setup
 	if (Blockbench.startup_count <= 1) {
 		

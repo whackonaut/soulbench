@@ -98,7 +98,8 @@ const config = {
     entryPoints: ['./js/main.js'],
     define: {
         isApp: isApp.toString(),
-        appVersion: `"${pkg.version}"`,
+        appVersion: `"${pkg.blockbenchVersion || pkg.version}"`,
+        soulbenchVersion: `"${pkg.version}"`,
     },
     platform: 'node',
     target: 'es2020',

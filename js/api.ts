@@ -9,6 +9,7 @@ import { currentwindow, electron, shell, SystemInfo } from "./native_apis";
 import { ToastNotification, ToastNotificationOptions } from "./interface/toast_notification";
 
 declare const appVersion: string;
+declare const soulbenchVersion: string;
 declare let Format: ModelFormat
 
 
@@ -26,6 +27,8 @@ export const Blockbench = {
 		return 'standalone' in navigator || window.matchMedia('(display-mode: standalone)').matches;
 	},
 	version: appVersion,
+	/** Soulbench's own version (Blockbench.version stays at the upstream base for plugin compatibility) */
+	soulbench_version: soulbenchVersion,
 	operating_system: '',
 	platform: 'web',
 	browser: 'electron' as string,

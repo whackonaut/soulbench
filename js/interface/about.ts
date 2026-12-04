@@ -3,22 +3,23 @@ import VersionUtil from '../util/version_util'
 BARS.defineActions(() => {
 	new Action('about_window', {
 		name: tl('dialog.settings.about') + '...',
-		description: `Blockbench ${Blockbench.version}`,
+		description: `Soulbench ${Blockbench.soulbench_version}`,
 		icon: 'info',
 		category: 'blockbench',
 		click: function () {
 			const data = {
 				isApp,
-				version_label: Blockbench.version
+				blockbench_version: Blockbench.version,
+				version_label: Blockbench.soulbench_version
 			};
 			jQuery.ajax({
-				url: 'https://api.github.com/repos/JannisX11/blockbench/releases/latest',
+				url: 'https://api.github.com/repos/whackonaut/soulbench/releases/latest',
 				cache: false,
 				type: 'GET',
 				success(release) {
 					let releaseVersion = release.tag_name.replace(/^v/, '');
-					let display_version = VersionUtil.format(Blockbench.version);
-					switch (VersionUtil.compare(Blockbench.version, releaseVersion)) {
+					let display_version = VersionUtil.format(Blockbench.soulbench_version);
+					switch (VersionUtil.compare(Blockbench.soulbench_version, releaseVersion)) {
 						case 1:
 							data.version_label = `${display_version} (Pre-release)`;
 							break;
@@ -49,58 +50,27 @@ BARS.defineActions(() => {
 					template: `
 						<div>
 							<div class="blockbench_logo" id="about_page_title">
-								<img src="assets/logo_text_white.svg" alt="Blockbench" width="340px">
+								<img src="assets/logo_text_white.svg" alt="Soulbench" width="340px">
 							</div>
 							<p>Version <span>{{ version_label }}</span></p>
 
 							<div class="socials">
-								<a class="open-in-browser" href="https://blockbench.net">
-									<i class="icon icon-blockbench_inverted" style="transform: scale(1.3);"></i>
-									<label>Website</label>
-								</a>
-								<a class="open-in-browser" href="https://bsky.app/profile/blockbench.net">
-									<i class="icon fab fa-bluesky"></i>
-									<label>Bluesky</label>
-								</a>
-								<a class="open-in-browser" href="https://twitter.com/blockbench">
-									<i class="icon fab fa-twitter"></i>
-									<label>Twitter</label>
-								</a>
-								<a class="open-in-browser" href="http://discord.blockbench.net">
-									<i class="icon fab fa-discord"></i>
-									<label>Discord</label>
-								</a>
-								<a class="open-in-browser" href="https://youtube.com/Blockbench3D">
-									<i class="icon fab fa-youtube"></i>
-									<label>YouTube</label>
-								</a>
-								<a class="open-in-browser" href="https://github.com/JannisX11/blockbench">
+								<a class="open-in-browser" href="https://github.com/whackonaut/soulbench">
 									<i class="icon fab fa-github"></i>
 									<label>GitHub</label>
 								</a>
 								<a class="open-in-browser" href="https://blockbench.net/wiki">
-								<i class="icon material-icons">menu_book</i>
+									<i class="icon material-icons">menu_book</i>
 									<label>Wiki</label>
 								</a>
 							</div>
 
-							<p>Created by Jannis Petersen</p>
-							<p style="color: var(--color-subtle_text);">A free and open-source low-poly model editor. To make 3D art easy and accessible for everyone.
-								For all who enjoy stylized 3D art. For game developers, students, content creators, and for the Minecraft community.</p>
+							<p>Made by gremlincode</p>
+							<p style="color: var(--color-subtle_text);">A low-poly modeling, texturing, rigging and animation companion for SoulSphere.</p>
 
-							<h4>SPECIAL THANKS TO</h4>
-							<ul class="multi_column_list special_thanks_mentions">
-								<li>Mojang Studios</li>
-								<li>All contributors</li>
-								<li>The community moderators</li>
-								<li>All donators</li>
-								<li>All translators</li>
-								<li>Wacky</li>
-								<li>Ewan Howell and Lukas</li>
-								<li>SirBenet</li>
-								<li>Sultan Taha and Kanno</li>
-								<li>The Blockbench Community</li>
-							</ul>
+							<h4>BASED ON BLOCKBENCH</h4>
+							<p>Soulbench is a fork of <a class="open-in-browser" href="https://blockbench.net">Blockbench</a> (version {{ blockbench_version }}), created by Jannis Petersen and its contributors.
+								<a class="open-in-browser" href="https://github.com/JannisX11/blockbench">Blockbench on GitHub</a></p>
 
 							<h4>FRAMEWORKS, LIBRARIES, AND ICONS</h4>
 
@@ -136,8 +106,7 @@ BARS.defineActions(() => {
 								<li><a class="open-in-browser" href="https://github.com/JannisX11/wintersky">Wintersky</a></li>
 							</ul>
 
-							<p style="margin-top: 20px">Released under the <a class="open-in-browser" href="https://github.com/JannisX11/blockbench/blob/master/LICENSE.MD">GPL 3.0 license</a></p>
-							<p><a class="open-in-browser" href="https://www.blockbench.net/privacy-policy">Privacy Policy</a></p>
+							<p style="margin-top: 20px">Released under the <a class="open-in-browser" href="https://github.com/whackonaut/soulbench/blob/master/LICENSE.MD">GPL 3.0 license</a></p>
 
 						</div>`
 				}

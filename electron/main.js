@@ -96,7 +96,7 @@ function createWindow(second_instance, options = {}) {
 
 		let template = [
 			{
-				"label": "Blockbench",
+				"label": "Soulbench",
 				"submenu": [
 					{
 						"role": "hide"
